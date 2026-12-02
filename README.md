@@ -69,7 +69,7 @@ Indian car buyers face substantial hidden financial friction:
 ### 1. AutoSpend (Ownership Cost Intelligence)
 * **What it does:** Calculates headline true cost per kilometre (₹/km) and annualized expense breakdowns across 5 distinct buckets: Fuel/Energy, Loan Amortization & Interest, Scheduled Maintenance, Insurance, and Behavioral Driver Wear.
 * **Why it matters:** Gives car owners an immediate, honest view of their actual monthly and per-kilometre financial commitments.
-* **Status:** **Production / Fully Functional.** Client-side mathematical engine in `src/utils/calculator.ts` validated with 23 deterministic invariant unit tests.
+* **Status:** **Production / Fully Functional.** Client-side mathematical engine in `src/utils/calculator.ts` validated with 24 deterministic invariant checks.
 
 ### 2. ResaleOS (Keep vs. Sell Decision Engine)
 * **What it does:** Projects a 12-month forward cost analysis comparing the cost to keep your current car (depreciation, scheduled maintenance, aging repair risks, insurance, and fuel) against the first-year amortized cost of acquiring a replacement vehicle.
@@ -98,17 +98,8 @@ Indian car buyers face substantial hidden financial friction:
 
 ## Screenshots and Demo
 
-> *Note: Below are placeholders for live interface captures. Screenshots can be added to `docs/screenshots/`.*
-
-| Overview Dashboard (`AutoSpend`) | Trim Variant Explorer (`Browse`) |
-| :---: | :---: |
-| ![AutoSpend Overview Placeholder](https://placehold.co/600x380/0f172a/f8fafc?text=AutoSpend+Dashboard+Preview) | ![Variant Explorer Placeholder](https://placehold.co/600x380/0f172a/f8fafc?text=Browse+Variants+Preview) |
-| *Headline ₹/km meter & annualized cost breakdown* | *Verified trim pricing, ARAI mileage & filters* |
-
-| Keep vs. Sell Engine (`ResaleOS`) | Side-by-Side Comparison (`Decide`) |
-| :---: | :---: |
-| ![Keep vs Sell Placeholder](https://placehold.co/600x380/0f172a/f8fafc?text=Keep+vs+Sell+Engine+Preview) | ![Comparison Preview](https://placehold.co/600x380/0f172a/f8fafc?text=5-Year+TCO+Comparison+Preview) |
-| *12-month forward horizon & break-even math* | *5-year cumulative cost differential* |
+- **Live Web Application:** [https://carconomy-iota.vercel.app](https://carconomy-iota.vercel.app) *(interactive `AutoSpend`, `Browse`, `Decide` / `ResaleOS`, `My Car`, `Services`, and `Profile` views)*
+- **Screenshots:** *Static screenshots have not been committed to `docs/screenshots/` yet; use the live Vercel deployment above to inspect the UI.*
 
 ---
 
@@ -216,7 +207,7 @@ CarConomy/
 │   │   └── fields.tsx          # Input field components
 │   ├── utils/
 │   │   ├── calculator.ts       # Core financial algorithms (EMI, wear, depreciation, fuel)
-│   │   ├── calculator.test.ts  # 23 deterministic unit tests for mathematical invariants
+│   │   ├── calculator.test.ts  # 24 deterministic unit checks for mathematical invariants
 │   │   ├── formatters.ts       # Indian Rupee (₹ Lakh/Crore) and metric formatters
 │   │   └── vehicleImages.ts    # Stable image path resolver
 │   └── data/
@@ -291,7 +282,7 @@ CarConomy enforces strict mathematical invariants and data validation. Before pu
 # 1. TypeScript Static Typecheck (must exit 0 with 0 errors)
 npm run lint
 
-# 2. Financial Calculation Engine Unit Tests (23 deterministic tests)
+# 2. Financial Calculation Engine Unit Tests (24 deterministic checks)
 npm run test
 
 # 3. Vehicle Variant Architecture Integrity Check

@@ -1,0 +1,26 @@
+name: CarConomy Web & Data CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Typecheck, Financial Engine Tests, Audits & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test
+      - run: node scripts/verify_variants.mjs
+      - run: node scripts/audit_final.mjs
+      - run: npm run build
